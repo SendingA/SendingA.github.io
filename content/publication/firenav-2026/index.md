@@ -7,6 +7,13 @@ authors:
   - Ming Cao
   - Yi Zhu
   - Qiben Yan
+author_notes:
+  - 'First Author'
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
 date: '2026-12-07T21:26:40Z'
 publication_types: ['article']
 publication: '*arXiv preprint arXiv:2612.12106*'
