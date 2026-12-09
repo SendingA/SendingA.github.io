@@ -5,9 +5,9 @@ authors:
   - Ashwin Innuganti
   - Qiben Yan
 author_notes:
-  - '同等贡献'
-  - '同等贡献'
-  - '通讯作者'
+  - '第一作者'
+  - ''
+  - ''
 date: '2026-10-30T00:00:00Z'
 publishDate: '2026-10-30T00:00:00Z'
 publication_types: ['article']
