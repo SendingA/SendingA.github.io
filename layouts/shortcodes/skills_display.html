@@ -4,7 +4,7 @@
 
 <div class="skills-container">
   {{ range $index, $category := $skills }}
-  <div class="skill-category {{ if eq $index 0 }}main-skills{{ else if eq $index 1 }}tech-skills{{ else }}hobby-skills{{ end }}">
+  <div class="skill-category {{ if eq $index 0 }}main-skills{{ else }}tech-skills{{ end }}">
     <div class="category-header">
       <h3 class="category-title">{{ $category.name }}</h3>
     </div>

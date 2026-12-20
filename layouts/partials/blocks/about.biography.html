@@ -28,10 +28,7 @@
     {{ with $email }}
       <div class="portrait-email">
         <a href="mailto:{{ . }}">{{ . }}</a>
-        <button type="button" data-copy-email="{{ . }}" aria-label="{{ i18n "copy_email" }}" title="{{ i18n "copy_email" }}" hidden>
-          {{ partial "profile-icon.html" "copy" }}
-        </button>
-        <span role="status" data-copied="{{ i18n "copied" }}" data-error="{{ i18n "copy_failed" }}"></span>
+        {{ partial "copy-button.html" (dict "value" . "label" (i18n "copy_email")) }}
       </div>
     {{ end }}
     {{ with site.Params.portrait_motto }}

@@ -12,10 +12,12 @@ resume:
   other: Curriculum vitae (PDF)
 copy_email:
   other: Copy email address
+copy_kugou_id:
+  other: Copy KuGou ID
 copied:
   other: Copied
 copy_failed:
-  other: Select the address to copy it
+  other: Select the text to copy it
 all_papers:
   other: All
 surveys:

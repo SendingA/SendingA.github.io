@@ -49,22 +49,28 @@
     });
   }
 
-  const copy = document.querySelector('[data-copy-email]');
-  if (copy && navigator.clipboard?.writeText) {
+  let copyStatus;
+  let copyTimer;
+  document.querySelectorAll('[data-copy-text]').forEach(copy => {
+    if (!navigator.clipboard?.writeText) return;
     const status = copy.nextElementSibling;
-    let timeout;
     copy.hidden = false;
     copy.addEventListener('click', async () => {
+      if (copyStatus) copyStatus.textContent = '';
+      clearTimeout(copyTimer);
+      copyStatus = status;
+      let message;
       try {
-        await navigator.clipboard.writeText(copy.dataset.copyEmail);
-        status.textContent = status.dataset.copied;
+        await navigator.clipboard.writeText(copy.dataset.copyText);
+        message = status.dataset.copied;
       } catch {
-        status.textContent = status.dataset.error;
+        message = status.dataset.error;
       }
-      clearTimeout(timeout);
-      timeout = setTimeout(() => { status.textContent = ''; }, 2200);
+      if (copyStatus !== status) return;
+      status.textContent = message;
+      copyTimer = setTimeout(() => { status.textContent = ''; }, 2200);
     });
-  }
+  });
 
   // Bootstrap needs a focusable dialog for keyboard dismissal.
   const citation = document.querySelector('#modal');

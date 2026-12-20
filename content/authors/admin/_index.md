@@ -125,39 +125,6 @@ skills:
 #         icon: Uniflash
 #         icon_pack: fas
 
-
-
-      
-        
-  - name: Hobbies
-    color: '#eeac02'
-    color_border: '#f0bf23'
-    items:
-      - name: Hiking
-        description: ''
-        percent: 60
-        icon: person-hiking
-        icon_pack: fas
-      - name: Cats
-        description: ''
-        percent: 100
-        icon: cat
-        icon_pack: fas
-      - name: Photography
-        description: ''
-        percent: 80
-        icon: camera-retro
-        icon_pack: fas
-      - name: Music
-        icon: music
-        icon_pack: fas
-      - name: Movies
-        icon: film
-        icon_pack: fas
-      - name: Video Games
-        icon: gamepad
-        icon_pack: fas
-
 # Social/Academic Networking
 # For available icons, see: https://docs.hugoblox.com/getting-started/page-builder/#icons
 #   For an email link, use "fas" icon pack, "envelope" icon, and a link in the
@@ -196,4 +163,4 @@ highlight_name: true
 
 I’m a second-year Ph.D. student in Computer Science and Engineering at [**Michigan State University**](https://msu.edu/), advised by [**Prof. Qiben Yan**](https://cse.msu.edu/~qyan/). In 2025, I earned my B.Eng. with honors in Computer Science and Engineering from the Turing Class at [**SUSTech**](https://sustech.edu.cn/), where I worked with [**Prof. Jin Zhang**](https://jinzhang-sustech.github.io/) and [**Prof. Renjie Zhao**](https://renjiezhao.github.io/) in the AIMs Lab.
 
-My research focuses on **Physical AI**, with a particular emphasis on security and reliability. I study how intelligent systems perceive and understand their surroundings, interact with the physical world, and execute complex actions securely and **dependably**. My work spans **multi-agent coordination**, **wireless sensing and localization**, and **cyber-physical security**.
+My research focuses on **Physical AI**, with a particular emphasis on security and reliability. I study how intelligent systems perceive and understand their surroundings, interact with the physical world, and execute complex actions securely and dependably. My work spans **multi-agent coordination**, **wireless sensing and localization**, and **cyber-physical security**.

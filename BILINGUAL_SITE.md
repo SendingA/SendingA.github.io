@@ -8,7 +8,8 @@
 - 中文页面与英文页面放在同一目录，在文件名中加入 `.zh`：例如 `index.md` 对应 `index.zh.md`，`_index.md` 对应 `_index.zh.md`。
 - 首页区块配置在 `content/_index.md` 和 `content/_index.zh.md`；个人简介在 `content/authors/admin/`。
 - 首页精选项目按 `config/_default/params.yaml` 中的 `selected_projects` 顺序显示。填写 `content/project/` 下的目录名即可同步两种语言。项目可用 `card_title` 和 `card_summary` 单独设置首页短标题和简介，全部项目页仍按日期展示完整列表。
-- 个人档案页位于 `/profile/` 和 `/zh/profile/`，集中展示个人链接、研究兴趣、教育经历与技能。页面配置在 `content/profile/`，内容仍读取对应语言的 `content/authors/admin/`，无需重复维护。
+- 个人档案页位于 `/profile/` 和 `/zh/profile/`。页面标题配置在 `content/profile/`，个人链接、研究兴趣、教育经历与技能读取对应语言的 `content/authors/admin/`。
+- 档案页的「科研之外」区块锚点为 `#favorites`。在 `data/favorites.yaml` 中维护中英文名称、歌手和作品链接、酷狗主页链接 `kugou_url` 以及可复制的 `kugou_ids`。ID 用引号包裹，按原文显示和复制。
 - 新增动态、项目或论文时，同时添加对应的中文文件，并保持两份文件的日期、链接、作者、DOI 等事实信息一致。
 - 论文正式英文题名、作者姓名、引用资料和示例代码保留原文；说明、摘要及界面文本已翻译。
 - 论文的 `tags` 按重要性排序。首页和论文列表展示前三个研究主题，点击后可浏览同一主题的其他工作。论文详情页保留全部标签。中英文文件的标签顺序应对应。

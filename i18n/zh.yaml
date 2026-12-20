@@ -14,10 +14,12 @@ resume:
   other: 个人简历（PDF）
 copy_email:
   other: 复制邮箱地址
+copy_kugou_id:
+  other: 复制酷狗 ID
 copied:
   other: 已复制
 copy_failed:
-  other: 请选中邮箱地址进行复制
+  other: 请选中文字进行复制
 all_papers:
   other: 全部
 surveys:

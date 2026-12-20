@@ -1,0 +1,64 @@
+{{ $lang := site.Language.Lang }}
+{{ $other := cond (eq $lang "en") "zh" "en" }}
+{{ with site.Data.favorites }}
+<section class="profile-favorites" id="favorites" aria-labelledby="profile-favorites-heading">
+  <header>
+    <h2 id="profile-favorites-heading">{{ $.Params.favorites_title }}</h2>
+    <ul class="profile-hobbies">
+      {{ range .hobbies }}
+        <li>{{ partial "profile-icon.html" .icon }}{{ index . $lang }}</li>
+      {{ end }}
+    </ul>
+  </header>
+  <div class="favorites-panel">
+    <section class="favorite-item favorite-music">
+      <div class="favorite-artists">
+        <span class="vinyl" aria-hidden="true"></span>
+        <h3>{{ partial "profile-icon.html" "music" }}{{ $.Params.artists_title }}</h3>
+        <ul>
+          {{ range $i, $artist := .artists }}
+            <li>
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+                <span class="artist-number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+                {{ index . $lang }}
+                <span class="artist-alias" lang="{{ $other }}">{{ index . $other }}</span>
+                {{ partial "profile-icon.html" "external" }}
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+      <div class="kugou">
+        <h4>
+          <a href="{{ .kugou_url }}" target="_blank" rel="noopener noreferrer">
+            {{ $.Params.kugou_title }}{{ partial "profile-icon.html" "external" }}
+          </a>
+        </h4>
+        <ul>
+          {{ range .kugou_ids }}
+            <li>
+              <span>{{ . }}</span>
+              {{ partial "copy-button.html" (dict "value" . "label" (printf "%s %s" (i18n "copy_kugou_id") .)) }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    </section>
+    <div class="favorite-list">
+      {{ range .categories }}
+        <section class="favorite-item favorite-{{ .icon }}">
+          <span class="favorite-icon">{{ partial "profile-icon.html" .icon }}</span>
+          <div>
+            <h3>{{ index . $lang }}</h3>
+            <ul>
+              {{ range .items }}
+                <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ index . $lang }}{{ partial "profile-icon.html" "external" }}</a></li>
+              {{ end }}
+            </ul>
+          </div>
+        </section>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

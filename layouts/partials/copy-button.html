@@ -1,0 +1,4 @@
+<button type="button" data-copy-text="{{ .value }}" aria-label="{{ .label }}" title="{{ .label }}" hidden>
+  {{ partial "profile-icon.html" "copy" }}
+</button>
+<span role="status" data-copied="{{ i18n "copied" }}" data-error="{{ i18n "copy_failed" }}"></span>

@@ -176,9 +176,10 @@ body:not(.dark) .theme-dropdown svg:last-child, .dark .theme-dropdown svg:first-
 .profile-page { padding-top: 48px; padding-bottom: 56px; font-family: var(--font-sans); }
 .profile-page-header { margin-bottom: 28px; }
 .profile-overview { display: grid; grid-template-columns: 240px 180px minmax(0, 1fr); gap: 28px; align-items: stretch; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.profile-skills { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
-.profile-skills > header { margin-bottom: 20px; }
-.profile-skills > header h2 { font-size: 24px; margin: 0 0 6px; }
+.profile-skills, .profile-favorites { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.profile-page > section > header { margin-bottom: 20px; }
+.profile-page > section > header h2 { font-size: 24px; margin: 0; }
+.profile-skills .page-subtitle { margin-top: 6px; }
 .news-list { padding: 5px 28px; }
 .news-list-item { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .news-list-item:last-child { border-bottom: 0; }
@@ -219,13 +220,94 @@ body:not(.dark) .theme-dropdown svg:last-child, .dark .theme-dropdown svg:first-
 .profile-page .skill-category + .skill-category { border-top: 1px solid var(--line); }
 .profile-page .category-header { align-self: start; padding-top: 15px; }
 .profile-page .category-title { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; letter-spacing: 0; margin: 0; white-space: nowrap; }
-.profile-page .tech-skills, .profile-page .hobby-skills { --skill-columns: 3; }
+.profile-page .tech-skills { --skill-columns: 3; }
 .profile-page .skills-grid { grid-template-columns: repeat(var(--skill-columns, 4), minmax(0, 1fr)); grid-auto-rows: minmax(52px, auto); gap: 8px 16px; }
 .profile-page .skill-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; text-align: left; }
 .profile-page .skill-icon-wrapper { width: 40px; height: 40px; border-radius: 9px; }
 .profile-page .skill-icon-wrapper img { display: block; width: 24px; height: 24px; }
 .profile-page .skill-icon-wrapper svg { display: block; width: 23px; height: 23px; }
 .profile-page .skill-name { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* Personal favorites */
+.profile-favorites > header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
+.profile-favorites ul { list-style: none; padding: 0; margin: 0; }
+.profile-hobbies, .profile-hobbies li { display: flex; align-items: center; }
+.profile-hobbies { flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--body); }
+.profile-hobbies li { gap: 6px; }
+.profile-hobbies svg { color: var(--accent); width: 18px; height: 18px; }
+.favorites-panel {
+  display: grid; grid-template-columns: minmax(340px, 37%) minmax(0, 1fr);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+}
+.favorites-panel h3, .favorites-panel h4 { font: 600 14px/1.5 var(--font-sans); margin: 0; }
+.favorites-panel a { font-size: 15px; font-weight: 500; color: var(--ink); }
+.favorites-panel a:is(:hover, :focus-visible) { color: var(--accent); }
+.favorites-panel a svg { display: inline-block; width: 12px; height: 12px; color: var(--accent); vertical-align: .03em; }
+.favorite-music { background: linear-gradient(135deg, var(--wash), var(--surface)); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.favorite-artists { position: relative; overflow: hidden; flex: 1; display: grid; align-content: center; gap: 10px; padding: 22px 24px 18px; }
+.favorite-artists h3 { display: flex; align-items: center; gap: 9px; color: var(--accent); }
+.favorite-artists a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 17px; }
+.artist-number, .artist-alias { font-size: 12px; font-weight: 400; color: var(--muted); }
+.artist-number { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.vinyl {
+  position: absolute; right: max(-9%, -26px); top: 50%; translate: 0 -50%; width: 48%; max-width: 172px; aspect-ratio: 1;
+  border-radius: 50%; pointer-events: none; box-shadow: 0 7px 16px #0d203635, inset 0 0 0 4px #122238;
+  background: repeating-radial-gradient(circle, #07112266 0 1px, transparent 1px 3px),
+    conic-gradient(from 35deg, #101e32, #162a42 45deg, #465d77 85deg, #132239 115deg, #0b1626 184deg, #172c49 222deg, #536d89 258deg, #102038 290deg, #101e32);
+}
+.vinyl::after { content: ""; position: absolute; inset: 30%; background: url("/vinyl-label.svg") center/contain no-repeat; transition: transform .7s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .favorite-artists:is(:hover, :focus-within) .vinyl::after { transform: rotate(24deg); }
+}
+.kugou { position: relative; margin-inline: 24px; padding: 14px 0 15px; border-top: 1px solid var(--line); }
+.kugou h4 { font-size: 13px; }
+.kugou h4 a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font: inherit; }
+.kugou ul { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; }
+.kugou li { display: flex; align-items: center; color: var(--body); font-size: 13px; font-variant-numeric: tabular-nums; }
+.kugou li > span:first-child { user-select: all; }
+.kugou button { display: grid; place-items: center; width: 32px; height: 32px; color: var(--accent); background: transparent; border: 0; border-radius: 7px; }
+.kugou button:is(:hover,:focus-visible) { background: var(--wash); }
+.kugou button svg { width: 15px; height: 15px; }
+.kugou [role="status"] { position: absolute; top: 14px; right: 0; color: var(--accent); font-size: 12px; }
+.favorite-list { display: grid; padding-inline: 24px; }
+.favorite-list .favorite-item { display: flex; gap: 14px; align-items: center; padding: 12px 0; }
+.favorite-list .favorite-item + .favorite-item { border-top: 1px solid var(--line); }
+.favorite-icon {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px;
+  color: var(--tone, var(--accent)); background: var(--wash); background: color-mix(in srgb, currentColor 10%, var(--surface));
+}
+.favorite-icon svg { width: 23px; height: 23px; }
+.favorite-animation { --tone: #7655b5; }
+.favorite-film { --tone: #c35b43; }
+.favorite-badminton { --tone: #148573; }
+.dark .favorite-animation { --tone: #c3a2ff; }
+.dark .favorite-film { --tone: #ffaa95; }
+.dark .favorite-badminton { --tone: #68d7c6; }
+.favorite-list h3 { font-size: 13px; font-weight: 500; color: var(--muted); }
+.favorite-list ul { display: flex; flex-wrap: wrap; gap: 4px 18px; line-height: 1.5; }
+.favorite-list a svg { margin-left: 4px; }
+@media (max-width: 991px) {
+  .favorite-list { padding-inline: 18px; }
+  .favorite-artists { padding-inline: 18px; }
+  .kugou { margin-inline: 18px; }
+}
+@media (max-width: 767px) {
+  .favorites-panel { grid-template-columns: 1fr; }
+  .favorite-music { border-right: 0; border-bottom: 1px solid var(--line); }
+  .profile-hobbies { gap: 6px 14px; font-size: 13px; }
+  .favorite-list .favorite-item { gap: 12px; padding: 14px 0; }
+  .favorite-list ul { gap: 6px 12px; }
+  .favorite-icon { width: 36px; height: 36px; border-radius: 9px; }
+  .favorite-icon svg { width: 21px; height: 21px; }
+  .favorite-list a { font-size: 14px; }
+  .kugou ul { gap: 0 10px; }
+  .vinyl { right: max(-9%, -32px); max-width: 166px; }
+}
+@media (max-width: 370px) {
+  .artist-alias { display: none; }
+  .profile-hobbies { gap: 6px 10px; }
+}
+
 .gallery-slider { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; border-radius: 12px; }
 .gallery-slider::-webkit-scrollbar { display: none; }
 .gallery-track { display: flex; gap: 20px; }

@@ -1,0 +1,60 @@
+# Names and destinations are shared by the English and Chinese profiles.
+hobbies:
+  - { icon: person-hiking, en: Hiking, zh: 徒步 }
+  - { icon: cat, en: Cats, zh: 猫咪 }
+  - { icon: camera-retro, en: Photography, zh: 摄影 }
+
+artists:
+  - en: Jay Chou
+    zh: 周杰伦
+    url: https://pc.service.kugou.com/yueku/v9/singer/home/3520-0-1-u.html
+  - en: Crowd Lu
+    zh: 卢广仲
+    url: https://pc.service.kugou.com/yueku/v9/singer/home/1582-1-1-l.html
+  - en: G.E.M.
+    zh: 邓紫棋
+    url: https://pc.service.kugou.com/yueku/v9/singer/home/4490-2-2-d.html
+
+kugou_url: https://activity.kugou.com/share/v-c7b4da67/index.html?id=6f9dad61e6af281248cd5a9d141cca15
+kugou_ids:
+  - 'kgopen1246597325'
+  - '1246597325'
+
+categories:
+  - icon: animation
+    en: Animated series
+    zh: 动漫
+    items:
+      - en: A Record of a Mortal’s Journey to Immortality
+        zh: 凡人修仙传
+        url: https://www.bilibili.com/bangumi/media/md28223043
+      - en: Attack on Titan
+        zh: 进击的巨人
+        url: https://shingeki.tv/season1/
+      - en: Soul Land
+        zh: 斗罗大陆
+        url: https://wetv.vip/en/play/wzx7pbebgpxlqqr-Soul_Land
+  - icon: film
+    en: Movies
+    zh: 电影
+    items:
+      - en: 3 Idiots
+        zh: 三傻大闹宝莱坞
+        url: https://vinodchoprafilms.com/movies/3-idiots/
+      - en: Flipped
+        zh: 怦然心动（Flipped）
+        url: https://www.warnerbros.com/movies/flipped
+  - icon: gamepad
+    en: Game
+    zh: 游戏
+    items:
+      - en: Counter-Strike 2 (CS2)
+        zh: 反恐精英 2（CS2）
+        url: https://store.steampowered.com/app/730/CounterStrike_2/
+  - icon: badminton
+    en: Sport
+    zh: 运动
+    items:
+      - en: Badminton
+        zh: 羽毛球
+        url: https://www.youtube.com/channel/UChh-akEbUM8_6ghGVnJd6cQ
