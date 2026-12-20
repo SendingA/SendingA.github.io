@@ -1,50 +1,20 @@
-<!-- Projects Grid with 4 pinned projects and Read More -->
-{{ $allProjects := (where site.RegularPages "Section" "project").ByDate.Reverse }}
-{{ $pinnedCount := 4 }}
-{{ $pinnedProjects := first $pinnedCount $allProjects }}
-{{ $totalProjects := len $allProjects }}
-
-<div class="projects-grid-container">
-  <!-- 2x2 Grid Layout for Pinned Projects -->
-  <div class="projects-grid">
-    {{ range $index, $project := $pinnedProjects }}
-    <div class="project-card {{ if and (eq $index 3) (gt $totalProjects $pinnedCount) }}has-explore-btn{{ end }}">
-      <a href="{{ $project.RelPermalink }}" class="project-link">
-        <div class="project-image">
-          {{ $image := $project.Resources.GetMatch "featured*" }}
-          {{ if $image }}
-          <img src="{{ $image.RelPermalink }}" alt="{{ $project.Title }}" loading="lazy">
-          {{ else }}
-          <div class="project-placeholder">
-            <i class="fas fa-project-diagram"></i>
-          </div>
-          {{ end }}
-          <div class="project-overlay">
-            <span class="view-project">{{ i18n "view_project" }} <i class="fas fa-arrow-right"></i></span>
-          </div>
-        </div>
-        <div class="project-info">
-          <h3 class="project-title">{{ $project.Title }}</h3>
-          {{ with $project.Params.summary }}
-          <p class="project-summary">{{ . }}</p>
-          {{ end }}
-          {{ with $project.Params.tags }}
-          <div class="project-tags">
-            {{ range first 2 . }}
-            <span class="project-tag">{{ . }}</span>
-            {{ end }}
-          </div>
-          {{ end }}
-        </div>
-      </a>
-      <!-- Floating Explore Button on 4th card -->
-      {{ if and (eq $index 3) (gt $totalProjects $pinnedCount) }}
-      <a href="{{ "project/" | relLangURL }}" class="floating-explore-btn">
-        <span>{{ i18n "more_projects" }}</span>
-        <i class="fas fa-arrow-right"></i>
-      </a>
-      {{ end }}
-    </div>
+<div class="projects-grid">
+  {{ range site.Params.selected_projects }}
+    {{ $project := site.GetPage (printf "/project/%s" .) }}
+    {{ if not $project }}
+      {{ warnf "Selected project %s not found for %s" . site.Language.Lang }}
+      {{ continue }}
     {{ end }}
-  </div>
+    <a href="{{ $project.RelPermalink }}" class="project-card">
+      {{ with $project.Resources.GetMatch "featured*" }}
+        {{ $preview := .Fit "880x500 webp q86" }}
+        <img src="{{ $preview.RelPermalink }}" alt="" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy">
+      {{ end }}
+      <div class="project-info">
+        <h3>{{ $project.Params.card_title | default $project.Title }}{{ partial "profile-icon.html" "arrow" }}</h3>
+        {{ with $project.Params.card_summary | default $project.Params.summary }}<p>{{ . }}</p>{{ end }}
+        {{ with $project.Params.tags }}<span>{{ delimit (first 2 .) " · " }}</span>{{ end }}
+      </div>
+    </a>
+  {{ end }}
 </div>

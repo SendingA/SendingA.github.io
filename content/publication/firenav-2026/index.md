@@ -28,12 +28,14 @@ abstract: >-
   under simulated fire conditions.
 summary: A benchmark for evaluating how robot teams find people and objects in buildings as fire conditions change.
 tags:
-  - Multi-Agent Systems
-  - Cooperative Navigation
-  - Disaster Response
+  - Embodied Navigation Benchmark
+  - Fire Simulation
+  - Risk-Aware Planning
 links:
   - name: arXiv
     url: https://arxiv.org/abs/2612.12106
 url_pdf: 'https://arxiv.org/pdf/2612.12106'
 url_project: 'https://firenav.github.io/'
+image:
+  alt_text: 'FireNav, Fig. 1. A floor plan shows robots following different search routes through rooms with multiple fire sources.'
 ---

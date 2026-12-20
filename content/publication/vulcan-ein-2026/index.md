@@ -22,7 +22,7 @@ publication_types: ['paper-conference']
 
 # Publication name and optional abbreviated publication name.
 publication: In *IEEE INFOCOM 2026 Workshop on Embodied Intelligence Networks (EIN)*
-publication_short: In INFOCOM EIN 2026(CCF-A)
+publication_short: IEEE INFOCOM 2026 Workshop on Embodied Intelligence Networks (EIN)
 
 abstract: This paper presents VULCAN, a Vision-Language-Model enhanced framework for multi-agent cooperative navigation in indoor fire-disaster response scenarios. By integrating state-of-the-art vision-language models with multi-agent coordination mechanisms, VULCAN enables efficient and adaptive navigation strategies for emergency response robots operating in complex and hazardous environments.
 
@@ -30,10 +30,9 @@ abstract: This paper presents VULCAN, a Vision-Language-Model enhanced framework
 summary: A Vision-Language-Model enhanced framework for multi-agent cooperative navigation in indoor fire-disaster response scenarios.
 
 tags:
-  - Vision-Language Models
-  - Multi-Agent Systems
   - Cooperative Navigation
-  - Disaster Response
+  - Vision-Language Models
+  - Fire SAR
 
 # Display this page in the Featured widget?
 featured: true
@@ -55,7 +54,7 @@ url_video: ''
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
-  caption: ''
+  alt_text: 'VULCAN, Fig. 1. Ground robots and drones share observations to plan coordinated rescue routes in a smoke-filled building.'
   focal_point: ''
   preview_only: false
 

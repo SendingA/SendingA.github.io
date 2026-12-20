@@ -1,7 +1,6 @@
 ---
-title: Single Anchor Ultra-Wideband Multipath Triangulation Localization (SOLO)
-summary: 
-  A UWB multipath triangulate localization algorithm is proposed and achieved , including the generation of UWB signal and the channel model, the extract of CIR, the obtainment of AOA, AOD, rTOF and the localization algorithm. The simulation is initially verified successfully.
+title: Single-Anchor UWB Localization
+summary: In this independent project, I simulated ultra-wideband signals and their propagation. I used arrival and departure angles and round-trip times to estimate position by multipath triangulation.
 tags:
   - Research
 date: '2024-06-15'
@@ -10,7 +9,7 @@ date: '2024-06-15'
 external_link: ''
 
 image:
-  caption: Othello
+  caption: Single-anchor multipath triangulation
   focal_point: Smart
 
 

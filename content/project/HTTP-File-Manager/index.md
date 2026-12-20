@@ -1,7 +1,6 @@
 ---
 title: HTTP File Manager
-summary: 
-  Achieve a http file manager supporting GUI, breakpoint transmission and encrypted transmission as well as uploading, downloading and deleting files.
+summary: A graphical HTTP file manager for uploading, downloading, and deleting files. It supports encryption and can resume interrupted transfers.
 
 tags:
   - Course

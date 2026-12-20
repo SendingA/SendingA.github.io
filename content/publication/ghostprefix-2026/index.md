@@ -22,9 +22,9 @@ abstract: >-
   settings, with downstream effects examined in voice assistants and AI note-taking tools.
 summary: Reusable audio prefixes for synchronization-free manipulation of speech recognition and its downstream applications.
 tags:
+  - Audio Adversarial Attack
   - Automatic Speech Recognition
   - Adversarial Machine Learning
-  - Audio Security
 featured: true
 links:
   - name: arXiv
@@ -32,7 +32,7 @@ links:
 url_pdf: 'https://arxiv.org/pdf/2610.42026'
 url_project: 'https://ghostprefix.github.io/'
 image:
-  caption: ''
+  alt_text: 'GhostPrefix, Fig. 1. Two people talk near a speaker while a speech recognition system produces an altered transcript.'
   focal_point: ''
   preview_only: false
 projects: []

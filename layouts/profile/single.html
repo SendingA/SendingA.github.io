@@ -6,30 +6,7 @@
   <div class="profile-overview">
     <nav class="profile-social" aria-labelledby="profile-links-heading">
       <h2 id="profile-links-heading">{{ i18n "profile_links" }}</h2>
-      <ul class="network-icon">
-        {{ range $person.social }}
-          {{ $pack := .icon_pack | default "fas" }}
-          {{ $prefix := cond (in (slice "fab" "fas" "far" "fal") $pack) "fa" $pack }}
-          {{ $link := .link }}
-          {{ if and (eq .icon "blog") (in $link "#posts") }}{{ $link = "post/" | relLangURL }}{{ end }}
-          {{ $scheme := (urls.Parse $link).Scheme }}
-          {{ if not $scheme }}{{ $link = $link | relURL }}{{ end }}
-          {{ $labels := dict "github" "GitHub" "envelope" (i18n "contact_email") "blog" (i18n "posts") "zhihu" "知乎" "linkedin" "LinkedIn" "cv" "CV" }}
-          {{ $label := index $labels .icon | default .icon }}
-          <li>
-            <a href="{{ $link | safeURL }}" {{ if in (slice "http" "https") $scheme }}target="_blank" rel="noopener"{{ end }}>
-              <span class="profile-link-icon" aria-hidden="true">
-                {{ if eq .icon "zhihu" }}<span class="profile-link-monogram">知</span>
-                {{ else if eq .icon "envelope" }}{{ partial "profile-icon.html" "mail" }}
-                {{ else if eq .icon "blog" }}{{ partial "profile-icon.html" "posts" }}
-                {{ else if eq .icon "cv" }}{{ partial "profile-icon.html" "cv" }}
-                {{ else }}<i class="{{ $pack }} {{ $prefix }}-{{ .icon }}" aria-hidden="true"></i>{{ end }}
-              </span>
-              <span class="profile-link-label">{{ $label }}</span>
-            </a>
-          </li>
-        {{ end }}
-      </ul>
+      {{ partial "social_links.html" $personPage }}
     </nav>
     <div class="profile-details">
       {{ with $person.interests }}

@@ -1,0 +1,14 @@
+<canvas id="whale-water" aria-hidden="true"></canvas>
+{{ $effects := resources.Get "js/ocean.js" | minify | fingerprint }}
+<script defer src="{{ $effects.RelPermalink }}" integrity="{{ $effects.Data.Integrity }}"></script>
+
+{{/* The game needs a public address, including when this site is previewed locally. */}}
+{{ $target := printf "https://sendinga.github.io%s" site.Home.RelPermalink }}
+<a class="destroy-link" href="https://destroy.spritefusion.com/?from=badge&amp;url={{ $target }}"
+   target="_blank" rel="noopener noreferrer" title="{{ i18n "destroy_hint" }}">
+  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 2 4 14h7l-1 8 10-12h-7z"/>
+  </svg>
+  {{ i18n "destroy_site" }}
+  <span class="sr-only"> ({{ i18n "destroy_hint" }})</span>
+</a>

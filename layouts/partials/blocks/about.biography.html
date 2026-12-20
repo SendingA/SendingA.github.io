@@ -1,23 +1,50 @@
-{{ $block := .wcBlock }}
-{{ $personPage := site.GetPage (printf "/authors/%s" ($block.content.username | default "admin")) }}
-{{ $person := $personPage.Params }}
+{{ $person := site.GetPage (printf "/authors/%s" (.wcBlock.content.username | default "admin")) }}
+{{ $email := "" }}
+{{ range where .wcPage.Params.sections "id" "contact" }}{{ $email = .content.email }}{{ end }}
+{{ $latin := $person.Params.name_pronunciation | lower | title }}
+{{ $zh := eq site.Language.Lang "zh" }}
 <div class="profile-layout">
-  <aside id="profile">
-    {{ with ($personPage.Resources.ByType "image").GetMatch "*avatar*" }}
-      {{ $avatar := .Fill "420x480 Center" }}
-      <img class="avatar" src="{{ $avatar.RelPermalink }}" alt="{{ $personPage.Title }}" width="210" height="240" fetchpriority="high">
-    {{ end }}
-    <div class="portrait-title">
-      <h2>{{ $personPage.Title }}</h2>
-      {{ with $person.name_pronunciation }}<div class="profile-name-latin">{{ . }}</div>{{ end }}
-      {{ with $person.role }}<h3>{{ . | markdownify }}</h3>{{ end }}
-      {{ range $person.organizations }}
-        <h3 class="profile-organization"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></h3>
+  <h1 id="about-title">
+    {{ if $zh }}{{ $person.Title }} <span lang="en">{{ $latin }}</span>
+    {{ else }}{{ $latin }} <span lang="zh">{{ $person.Title }}</span>{{ end }}
+  </h1>
+  <aside class="portrait">
+    <div class="portrait-frame">
+      {{ with ($person.Resources.ByType "image").GetMatch "*avatar*" }}
+        {{ $photo := .Resize "600x webp q90" }}
+        <img src="{{ $photo.RelPermalink }}" alt="{{ site.Title }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" fetchpriority="high">
       {{ end }}
+      <nav class="portrait-links" aria-label="{{ i18n "profile_links" }}">
+        {{ with $email }}<a href="mailto:{{ . }}" aria-label="{{ i18n "contact_email" }}">{{ partial "profile-icon.html" "mail" }}</a>{{ end }}
+        {{ range where $person.Params.social "icon" "in" (slice "github" "linkedin" "zhihu" "cv") }}
+          {{ $label := index (dict "github" "GitHub" "linkedin" "LinkedIn" "zhihu" "知乎" "cv" (i18n "resume")) .icon }}
+          <a href="{{ .link | relURL }}" target="_blank" rel="noopener" aria-label="{{ $label }}">
+            {{ if eq .icon "cv" }}<span class="cv-mark">CV</span>
+            {{ else }}<i class="fab fa-{{ .icon }}" aria-hidden="true"></i>{{ end }}
+          </a>
+        {{ end }}
+      </nav>
     </div>
+    {{ with $email }}
+      <div class="portrait-email">
+        <a href="mailto:{{ . }}">{{ . }}</a>
+        <button type="button" data-copy-email="{{ . }}" aria-label="{{ i18n "copy_email" }}" title="{{ i18n "copy_email" }}" hidden>
+          {{ partial "profile-icon.html" "copy" }}
+        </button>
+        <span role="status" data-copied="{{ i18n "copied" }}" data-error="{{ i18n "copy_failed" }}"></span>
+      </div>
+    {{ end }}
+    {{ with site.Params.portrait_motto }}
+      <p class="portrait-motto" lang="en">{{ . }}</p>
+    {{ end }}
   </aside>
   <div class="biography-content">
-    {{ with $block.content.title }}<h1>{{ . | markdownify }}</h1>{{ end }}
-    <div class="article-style">{{ $personPage.Content }}</div>
+    {{ $person.Content }}
+    <ul class="research-topics" aria-label="{{ i18n "interests" }}">
+      {{ $icons := slice "ai" "sensing" "mobile" "security" }}
+      {{ range $index, $interest := $person.Params.interests }}
+        <li>{{ if lt $index (len $icons) }}{{ partial "profile-icon.html" (index $icons $index) }}{{ end }}{{ $interest }}</li>
+      {{ end }}
+    </ul>
   </div>
 </div>

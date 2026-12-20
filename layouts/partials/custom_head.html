@@ -1,3 +1,5 @@
+<link rel="preload" href="{{ "fonts/outfit-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="{{ "monogram.svg" | relURL }}">
 {{ if eq .Section "friends" }}
   {{ $friends := resources.Get "css/friends.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $friends.RelPermalink }}" integrity="{{ $friends.Data.Integrity }}" />

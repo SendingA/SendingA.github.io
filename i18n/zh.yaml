@@ -1,3 +1,35 @@
+home:
+  other: 首页
+destroy_site:
+  other: 摧毁这个网站
+destroy_hint:
+  other: 在新标签页打开 Sprite Fusion 小游戏
+main_navigation:
+  other: 主导航
+paper_topics:
+  other: 研究主题
+no_papers:
+  other: 未找到相关论文。
+resume:
+  other: 个人简历（PDF）
+copy_email:
+  other: 复制邮箱地址
+copied:
+  other: 已复制
+copy_failed:
+  other: 请选中邮箱地址进行复制
+all_papers:
+  other: 全部
+surveys:
+  other: 综述
+pub_survey:
+  other: 综述
+preprints:
+  other: 预印本
+journals:
+  other: 期刊
+conferences:
+  other: 会议
 profile_links:
   other: 个人链接
 view_project:
@@ -75,4 +107,6 @@ friend_submit:
 friend_affiliation_placeholder:
   other: 大学 / 公司
 published_with:
-  other: 由 {hugoblox} 发布——免费、{repo_link}开源{/repo_link}的网站构建工具，助力创作者。
+  other: >-
+    使用 {hugoblox} 构建
+    <span class="template-credit">页面风格与动画借鉴自<a href="https://github.com/w-r-s/w-r-s.github.io" target="_blank" rel="noopener noreferrer">原始模板</a></span>

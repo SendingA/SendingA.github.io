@@ -17,7 +17,7 @@ status:
 superuser: true
 
 # Role/position/tagline
-role: Ph.D. in the Department of Computer Science and Engineering, College of Engineering
+role: Ph.D. Student in Computer Science and Engineering
 
 # Organizations/Affiliations to show in About widget
 organizations:
@@ -25,14 +25,14 @@ organizations:
     url: https://www.msu.edu/
 
 # Short bio (displayed in user profile at end of posts)
-bio: My research interests include smart sensing, wireless network and mobile computing, especially the related research directions of mmwave radar and Ultra-Wideband(UWB).
+bio: My research focuses on Physical AI, with a particular emphasis on security and reliability.
 
 # Interests to show in About widget
 Interests:
+  - Physical AI
   - Smart Sensing
   - Mobile Computing
   - IoT Security
-  - Physical AI
 
 # Education to show in About widget
 education:
@@ -173,7 +173,7 @@ social:
 
   - icon: blog
     icon_pack: fas
-    link: https://sendinga.github.io/#posts
+    link: post/
 
   - icon: zhihu
     icon_pack: fab
@@ -194,10 +194,6 @@ social:
 highlight_name: true
 ---
 
-I am a second-year Ph.D student at <a href="https://msu.edu/"><strong>Michigan State University</strong></a> under the supervision of <a href="https://cse.msu.edu/~qyan/"><strong>Prof. Qiben Yan</strong></a>. I received my B.Eng. degree with honors in Computer Science and Engineering from the prestigious Turing Class at Southern University of Science and Technology  (<a href="https://sustech.edu.cn"><strong>SUSTech</strong></a>) in 2025, where I joined AIMs Lab and conducted research under the guidance of <a href="https://jinzhang-sustech.github.io"><strong>Prof. Jin Zhang</strong></a> and <a href="https://renjiezhao.github.io"><strong>Prof. Renjie Zhao</strong></a>.
+I’m a second-year Ph.D. student in Computer Science and Engineering at [**Michigan State University**](https://msu.edu/), advised by [**Prof. Qiben Yan**](https://cse.msu.edu/~qyan/). In 2025, I earned my B.Eng. with honors in Computer Science and Engineering from the Turing Class at [**SUSTech**](https://sustech.edu.cn/), where I worked with [**Prof. Jin Zhang**](https://jinzhang-sustech.github.io/) and [**Prof. Renjie Zhao**](https://renjiezhao.github.io/) in the AIMs Lab.
 
-My overarching research interests lie in smart sensing, mobile computing, and IoT security, with a strong focus on enabling intelligent perception and secure interaction between the physical and digital worlds. My previous research has encompassed **mmWave sensing and security**, **UWB-based localization**, and **security in autonomous driving**. I am particularly interested in exploring how **Physical AI** can bridge perception, reasoning, and action to create autonomous, trustworthy, and context-aware intelligent systems.
-
-The journey has only just begun, and I look forward to an interesting and fulfilling Ph.D. career ahead.
-
-{style="text-align: justify;"}
+My research focuses on **Physical AI**, with a particular emphasis on security and reliability. I study how intelligent systems perceive and understand their surroundings, interact with the physical world, and execute complex actions securely and **dependably**. My work spans **multi-agent coordination**, **wireless sensing and localization**, and **cyber-physical security**.

@@ -10,12 +10,12 @@ role: 工程学院计算机科学与工程系博士研究生
 organizations:
 - name: 密歇根州立大学
   url: https://www.msu.edu/
-bio: 我的研究兴趣包括智能感知、无线网络与移动计算，尤其关注毫米波雷达和超宽带（UWB）相关研究方向。
+bio: 我主要研究物理人工智能（Physical AI），尤其关注其安全性与可靠性。
 Interests:
+- 物理人工智能
 - 智能感知
 - 移动计算
 - 物联网安全
-- 物理人工智能
 education:
   courses:
   - course: 博士研究生
@@ -111,7 +111,7 @@ social:
   link: mailto:12110813@mail.sustech.edu.cn
 - icon: blog
   icon_pack: fas
-  link: https://sendinga.github.io/#posts
+  link: post/
 - icon: zhihu
   icon_pack: fab
   link: https://www.zhihu.com/people/258012-58
@@ -123,8 +123,7 @@ social:
   link: uploads/resume.pdf
 highlight_name: true
 ---
-我目前是<a href="https://msu.edu/"><strong>密歇根州立大学</strong></a>的一年级博士研究生，师从<a href="https://cse.msu.edu/~qyan/"><strong>Qiben Yan 教授</strong></a>。2025 年，我以优异成绩毕业于南方科技大学（<a href="https://sustech.edu.cn"><strong>SUSTech</strong></a>）图灵班，获得计算机科学与工程专业工学学士学位。本科期间，我加入 AIMs 实验室，在<a href="https://jinzhang-sustech.github.io"><strong>Jin Zhang 教授</strong></a>和<a href="https://renjiezhao.github.io"><strong>Renjie Zhao 教授</strong></a>的指导下开展研究。
 
-我的主要研究兴趣是智能感知、移动计算与物联网安全，重点关注物理世界与数字世界之间的智能感知和安全交互。此前的研究涵盖**毫米波感知与安全**、**基于 UWB 的定位**以及**自动驾驶安全**。我尤其希望探索如何通过<strong>物理人工智能（Physical AI）</strong>连接感知、推理与行动，构建自主、可信且具备情境感知能力的智能系统。
+我是[**密歇根州立大学**](https://msu.edu/)计算机科学与工程系的博士二年级学生，师从 [**Qiben Yan 教授**](https://cse.msu.edu/~qyan/)。2025 年，我以优异成绩毕业于[**南方科技大学**](https://sustech.edu.cn/)图灵班，获得计算机科学与工程专业工学学士学位。本科期间，我在 AIMs 实验室跟随 [**Jin Zhang 教授**](https://jinzhang-sustech.github.io/)和 [**Renjie Zhao 教授**](https://renjiezhao.github.io/)开展研究。
 
-这段旅程才刚刚开始，我期待一段有趣而充实的博士生涯。
+我主要研究**物理人工智能（Physical AI）**，尤其关注其安全性与可靠性。我研究智能系统如何感知并理解周围环境、与物理世界交互，以及如何安全、**可靠地**执行复杂动作。具体方向包括**多智能体协同**、**无线感知与定位**和**信息物理系统安全**。

@@ -20,9 +20,9 @@ abstract: >-
   并分析了对语音助手和 AI 会议记录工具的下游影响。
 summary: 研究无需同步的通用音频前缀对语音识别及其下游应用的影响。
 tags:
+  - 音频对抗攻击
   - 自动语音识别
   - 对抗机器学习
-  - 音频安全
 featured: true
 links:
   - name: arXiv
@@ -30,7 +30,7 @@ links:
 url_pdf: 'https://arxiv.org/pdf/2610.42026'
 url_project: 'https://ghostprefix.github.io/'
 image:
-  caption: ''
+  alt_text: 'GhostPrefix 图 1。两人在音箱旁交谈，语音识别系统输出了与谈话内容不符的转写结果。'
   focal_point: ''
   preview_only: false
 projects: []

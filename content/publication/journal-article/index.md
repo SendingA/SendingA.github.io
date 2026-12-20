@@ -30,8 +30,7 @@ publication_types: ["article-journal"]
 publication: "IEEE TRANSACTIONS ON DEPENDABLE AND SECURE COMPUTING"
 publication_short: "IEEE TDSC(CCF-A)"
 
-abstract: Millimeter-wave (mmWave) radars are indispens
- able components of safety-critical advanced driver assistance
+abstract: Millimeter-wave (mmWave) radars are indispensable components of safety-critical advanced driver assistance
  systems, enabling accurate and weather-resilient environmental
  sensing for autonomous vehicles. Despite the advanced sensing
  capabilities, mmWave radars remain susceptible to adversarial
@@ -57,7 +56,9 @@ abstract: Millimeter-wave (mmWave) radars are indispens
 summary: 
 
 tags:
-- Source Themes
+- Autonomous Vehicle Security
+- mmWave Radar
+- Anti-Spoofing
 featured: false
 
 # links:
@@ -75,7 +76,7 @@ url_pdf: https://ieeexplore.ieee.org/abstract/document/11193651
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder. 
 image:
-  caption: 'Image credit: [**Unsplash**](https://unsplash.com/photos/jdD8gXaTZsc)'
+  alt_text: 'AttackDeceiver, Fig. 1. The automotive radar reports a false target in the top panel and identifies it as fake with protection enabled in the bottom panel.'
   focal_point: ""
   preview_only: false
 
@@ -93,13 +94,3 @@ projects: []
 #   Otherwise, set `slides: ""`.
 slides: ""
 ---
-
-{{% callout note %}}
-Click the *Cite* button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
-Create your slides in Markdown - click the *Slides* button to check out the example.
-{{% /callout %}}
-
-Add the publication's **full text** or **supplementary notes** here. You can use rich formatting such as including [code, math, and images](https://docs.hugoblox.com/content/writing-markdown-latex/).

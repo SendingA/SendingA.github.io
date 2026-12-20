@@ -1,0 +1,35 @@
+{{ with .item }}
+  {{ $name := (site.GetPage "/authors/admin").Params.name_pronunciation | lower }}
+  {{ $art := (.Resources.ByType "image").GetMatch "featured.*" }}
+  {{ $description := .Params.image.alt_text | default .Title }}
+  <article class="paper-row" data-year="{{ .Date.Format "2006" }}" data-paper="{{ with .Params.publication_types }}{{ index . 0 }}{{ end }}">
+    {{ with $art }}
+      {{ $thumb := .Fit "640x420 webp q93" }}
+      <a class="paper-art" href="{{ .RelPermalink }}" data-fancybox data-caption="{{ $description }}">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
+             loading="lazy" decoding="async" alt="{{ $description }}">
+      </a>
+    {{ end }}
+    <div class="paper-body">
+      {{ $venue := .Params.publication_short | default .Params.publication }}
+      <div class="paper-venue">{{ $venue | markdownify }}{{ if not (in $venue (.Date.Format "2006")) }}<span>{{ .Date.Format "2006" }}</span>{{ end }}</div>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p class="paper-authors">
+        {{- range $index, $author := .Params.authors -}}
+          {{- if $index }}, {{ end -}}
+          {{- if eq (lower $author) $name }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end -}}
+        {{- end -}}
+      </p>
+      <div class="paper-footer">
+        <div class="paper-links">{{ partial "page_links" (dict "page" . "is_list" 1) }}</div>
+        {{ with .GetTerms "tags" }}
+          <ul class="paper-topics" aria-label="{{ i18n "paper_topics" }}">
+            {{ range first 3 . }}
+              <li><a href="{{ .RelPermalink }}" rel="tag">{{ .LinkTitle }}</a></li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      </div>
+    </div>
+  </article>
+{{ end }}

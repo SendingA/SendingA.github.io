@@ -1,0 +1,20 @@
+{{ $format := .wcBlock.content.date_format | default "Jan 2006" }}
+{{ range sort .wcBlock.content.items "date_start" "desc" }}
+  <article class="position-row">
+    {{/* Keep the shield legible when rendering the wide JHU wordmark at icon size. */}}
+    {{ $view := cond (eq .company_logo "jhu") "#svgView(viewBox(20,150,100,100))" "" }}
+    {{ with resources.Get (printf "media/icons/brands/%s.svg" .company_logo) }}
+      <img src="{{ printf "%s%s" .RelPermalink $view }}" alt="" width="52" height="52" loading="lazy">
+    {{ end }}
+    <div>
+      <h3><a href="{{ .company_url }}">{{ .company }}</a></h3>
+      <p>{{ .title }}</p>
+      {{ with .description }}<div class="position-note">{{ . | markdownify }}</div>{{ end }}
+    </div>
+    <div class="position-time">
+      <time datetime="{{ .date_start }}">{{ time.Format $format .date_start }}</time> –
+      {{ with .date_end }}<time datetime="{{ . }}">{{ time.Format $format . }}</time>{{ else }}{{ i18n "present" }}{{ end }}
+      <span>{{ .location }}</span>
+    </div>
+  </article>
+{{ end }}

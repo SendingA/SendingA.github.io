@@ -6,7 +6,7 @@ tags:
 date: '2024-06-15'
 external_link: ''
 image:
-  caption: 黑白棋
+  caption: 单锚点多径三角定位
   focal_point: Smart
 url_code: https://github.com/SendingA/UWB_Mutipath_Triangulation_Localization
 url_pdf: ''

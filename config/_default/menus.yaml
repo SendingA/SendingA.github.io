@@ -4,12 +4,18 @@
 #   The weight parameter defines the order that the links will appear in.
 
 main:
-  - name: Home
+  - name: About
     url: '#about'
     weight: 10
-  - name: Profile
-    url: 'profile/'
+  - name: News
+    url: '#news'
     weight: 15
+  - name: Publications
+    url: '#featured'
+    weight: 20
+  - name: Experience
+    url: '#experience'
+    weight: 25
   # Hidden while this section contains only starter posts.
   # - name: Posts
   #   url: 'post/'
@@ -21,8 +27,8 @@ main:
   # - name: Talks
   #   url: 'event/'
   #   weight: 40
-  - name: Publications
-    url: '#featured'
+  - name: Profile
+    url: 'profile/'
     weight: 50
   # Hidden while the friends list contains demo entries.
   # - name: Friends

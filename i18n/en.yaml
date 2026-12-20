@@ -1,3 +1,37 @@
+destroy_site:
+  other: Destroy this website
+destroy_hint:
+  other: Play on Sprite Fusion in a new tab
+main_navigation:
+  other: Main navigation
+paper_topics:
+  other: Research topics
+no_papers:
+  other: No matching publications.
+resume:
+  other: Curriculum vitae (PDF)
+copy_email:
+  other: Copy email address
+copied:
+  other: Copied
+copy_failed:
+  other: Select the address to copy it
+all_papers:
+  other: All
+surveys:
+  other: Surveys
+pub_survey:
+  other: Survey
+preprints:
+  other: Preprints
+journals:
+  other: Journals
+conferences:
+  other: Conferences
+published_with:
+  other: >-
+    Built with {hugoblox}
+    <span class="template-credit">Style and animations borrowed from <a href="https://github.com/w-r-s/w-r-s.github.io" target="_blank" rel="noopener noreferrer">Original template</a></span>
 profile_links:
   other: Profile links
 view_project:

@@ -5,9 +5,9 @@
   {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
   <div class="news-layout-container">
     <aside class="news-sidebar" hidden>
-      <div class="calendar-widget">
-        <div class="calendar-header"><h2 class="calendar-title">{{ i18n "filter_date" }}</h2><button type="button" class="btn-reset-filter" data-reset-filter hidden>{{ i18n "reset_filter" }}</button></div>
-        <div class="filter-status"><span data-filter-status>{{ i18n "all_news" }}</span><span data-news-count>{{ len $news }}</span></div>
+      <details class="calendar-widget">
+        <summary class="calendar-title">{{ i18n "filter_date" }} <span data-filter-status>{{ i18n "all_news" }}</span></summary>
+        <div class="filter-status"><button type="button" class="btn-reset-filter" data-reset-filter hidden>{{ i18n "reset_filter" }}</button></div>
         <div class="calendar-grid">
           {{ range $news.GroupByDate "2006" }}
             {{ $year := .Key }}{{ $pages := .Pages }}
@@ -22,7 +22,7 @@
           {{ end }}
         </div>
         <div class="days-selector"><label for="news-date-filter">{{ i18n "select_date" }}</label><input id="news-date-filter" type="date" data-date-filter></div>
-      </div>
+      </details>
     </aside>
     <div class="news-main-content">
       <div class="news-archive-heading"><h2>{{ i18n "recent_updates" }}</h2><span data-news-count aria-live="polite">{{ len $news }}</span></div>

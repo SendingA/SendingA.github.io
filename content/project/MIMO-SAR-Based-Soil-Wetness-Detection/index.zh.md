@@ -10,5 +10,8 @@ image:
   focal_point: Smart
 url_code: https://github.com/SendingA/MIMO_SAR_Based_Soil_Wetness_Detection
 url_video: https://youtube.com/shorts/OX6Q5ki3xco?feature=share
+links:
+  - name: 更多视频
+    url: 'https://youtube.com/shorts/pGSzS-oHYfA?feature=share'
 ---
 

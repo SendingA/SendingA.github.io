@@ -1,7 +1,6 @@
 ---
-title: MIMO SAR Based Soil Wetness Detection
-summary: 
-   We have reproduced MIMO-SAR using COTS single-chip mmWave radar and achieved a quite good imaging effect. We apply it to soil wetness detection and achieve a 100% binary classification.
+title: Soil Moisture Detection with MIMO-SAR
+summary: We used a single-chip mmWave radar to capture MIMO-SAR images of soil. Our binary classifier achieved 100% accuracy in our soil moisture experiment.
 tags:
   - Research
 date: '2024-12-24'
@@ -15,6 +14,8 @@ image:
 
 
 url_code: 'https://github.com/SendingA/MIMO_SAR_Based_Soil_Wetness_Detection'
-url_video: 'https://youtube.com/shorts/pGSzS-oHYfA?feature=share'
 url_video: 'https://youtube.com/shorts/OX6Q5ki3xco?feature=share'
+links:
+  - name: Additional video
+    url: 'https://youtube.com/shorts/pGSzS-oHYfA?feature=share'
 ---

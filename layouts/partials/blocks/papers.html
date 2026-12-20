@@ -1,0 +1,39 @@
+{{ $papers := (where site.RegularPages "Section" "publication").ByDate.Reverse }}
+{{ $types := slice }}
+{{ $mainPapers := slice }}
+{{ $following := newScratch }}
+{{ range $papers }}
+  {{ with .Params.publication_types }}{{ $types = $types | append (index . 0) }}{{ end }}
+  {{ $anchor := and .Params.list_after (site.GetPage .Params.list_after) }}
+  {{ if and $anchor (in $papers $anchor) (not $anchor.Params.list_after) }}
+    {{ $following.Add $anchor.RelPermalink (slice .) }}
+  {{ else }}
+    {{ $mainPapers = $mainPapers | append . }}
+  {{ end }}
+{{ end }}
+{{ $types = uniq $types }}
+{{ if .archive }}
+  <div class="paper-search" hidden>
+    <input type="search" class="filter-search form-control" placeholder="{{ i18n "search_placeholder" }}" aria-label="{{ i18n "search" }}">
+    <select class="form-control" aria-label="{{ i18n "date" }}">
+      <option value="">{{ i18n "date" }}</option>
+      {{ range $papers.GroupByDate "2006" }}<option value="{{ .Key }}">{{ .Key }}</option>{{ end }}
+    </select>
+  </div>
+{{ end }}
+{{ if gt (len $types) 1 }}
+  <div class="paper-filters" role="group" aria-label="{{ i18n "publication_type" }}" hidden>
+    <button type="button" data-kind="" aria-pressed="true">{{ i18n "all_papers" }}</button>
+    {{ range $types }}
+      {{ $label := index (dict "article" "preprints" "article-journal" "journals" "paper-conference" "conferences" "survey" "surveys") . }}
+      <button type="button" data-kind="{{ . }}" aria-pressed="false">{{ if $label }}{{ i18n $label }}{{ else }}{{ . | humanize }}{{ end }}</button>
+    {{ end }}
+  </div>
+{{ end }}
+<div class="paper-list" aria-live="polite">
+  {{ range $mainPapers }}
+    {{ partial "views/paper.html" (dict "item" .) }}
+    {{ range $following.Get .RelPermalink }}{{ partial "views/paper.html" (dict "item" .) }}{{ end }}
+  {{ end }}
+</div>
+<p class="paper-empty" hidden role="status">{{ i18n "no_papers" }}</p>

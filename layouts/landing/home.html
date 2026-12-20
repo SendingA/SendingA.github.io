@@ -1,0 +1,23 @@
+{{ define "main" }}
+<main class="academic-home js-widget-page">
+  {{ range .Params.sections }}
+    {{ $block := . }}
+    <section class="home-section wg-{{ replace .block "." "-" }}" id="{{ .id }}" aria-labelledby="{{ .id }}-title"{{ if eq .id "news" }} data-news-pagination{{ end }}>
+      {{ if eq .id "gallery" }}<span id="section-markdown"></span>{{ end }}
+      {{ with .content.title }}
+        <header class="section-title">
+          <h2 id="{{ $block.id }}-title">{{ partial "profile-icon.html" $block.id }}{{ . }}</h2>
+          {{ with $block.content.archive }}
+            <a class="archive-link" href="{{ . | relLangURL }}">{{ $block.content.archive_label }}{{ partial "profile-icon.html" "arrow" }}</a>
+          {{ end }}
+        </header>
+      {{ end }}
+      {{ if eq .block "markdown" }}
+        {{ $.RenderString .content.text }}
+      {{ else }}
+        {{ partial (printf "blocks/%s.html" .block) (dict "wcPage" $ "wcBlock" .) }}
+      {{ end }}
+    </section>
+  {{ end }}
+</main>
+{{ end }}
